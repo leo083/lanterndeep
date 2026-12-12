@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterndeep — chart the drowned maze</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud">
+    <div id="hud-top">
+      <div class="brand">LANTERNDEEP</div>
+      <div id="hud-depth">Depth I — The Shallows</div>
+      <div class="hud-counts">
+        <span title="Run clock">◷ <strong id="hud-clock">0:00</strong></span>
+        <span title="Steps taken">👣 <strong id="hud-steps">0</strong></span>
+        <span title="Tideglass shards">◆ <strong id="hud-shards">0 / 50</strong></span>
+        <span id="hud-chart">0% charted</span>
+      </div>
+    </div>
+
+    <div id="panel">
+      <div class="panel-title">THE CHART <span>fills as you explore</span></div>
+      <canvas id="chart" width="272" height="272"></canvas>
+      <div id="oil-row">
+        <span id="oil-label">LANTERN OIL</span>
+        <div id="oil-track"><div id="oil-fill"></div></div>
+      </div>
+      <div class="panel-counts">
+        <span id="hud-keys" title="Brass keys">Keys 0</span>
+        <span id="hud-picks" title="Picks">Picks 0</span>
+        <span id="hud-gates">tide-gates shut</span>
+      </div>
+      <div class="legend">
+        <span><i class="dot exit"></i>stair down</span>
+        <span><i class="dot shard"></i>shard</span>
+        <span><i class="dot key"></i>key</span>
+        <span><i class="dot warden"></i>warden</span>
+      </div>
+      <div class="tools">
+        <button id="tool-pick" title="Break the cracked wall you face">⛏ Pick <kbd>Space</kbd></button>
+        <button id="tool-chalk" title="Chalk this cell and tie the rope">✕ Chalk <kbd>C</kbd></button>
+        <button id="tool-rope" title="Haul back to your chalk mark (+5s)">🪢 Rope <kbd>R</kbd></button>
+        <button id="tool-compass" title="Spend a shard to light the stair's bearing">🧭 Compass <kbd>Q</kbd></button>
+        <button id="tool-mute" title="Toggle sound">♪ <kbd>M</kbd></button>
+      </div>
+      <div class="keys-help">
+        <strong>WASD / arrows</strong> walk · <strong>click</strong> chart a route ·
+        <strong>right-click</strong> chalk · <strong>P</strong> pause
+      </div>
+    </div>
+
+    <div id="message" role="status"></div>
+  </div>
+
+  <section id="screen-title" class="screen">
+    <div class="card title-card">
+      <div class="eyebrow">A MAZE OF FIVE DEPTHS</div>
+      <h1>Lanterndeep</h1>
+      <p class="lede">Beneath the lighthouse, a flooded labyrinth keeps the
+        tide's ledger. You are its cartographer: chart every depth, pocket
+        the tideglass, and find each stair down before the lantern drinks
+        its last oil.</p>
+      <ul class="rules">
+        <li><strong>The chart fills as you explore</strong> — uncharted water stays dark.</li>
+        <li><strong>Brass keys</strong> open tide-gates on the long road down.</li>
+        <li><strong>Picks</strong> break cracked walls; <strong>chalk + rope</strong> undo a wrong turning, for seconds.</li>
+        <li><strong>Q</strong> spends a shard to light the stair's bearing.</li>
+        <li><strong>Wardens</strong> wash you back to the entrance. The clock keeps 15s.</li>
+      </ul>
+      <button id="btn-start" class="big">Light the lantern — descend</button>
+      <div class="fineprint">WASD / arrows or click to walk · timed &amp; counted · five depths</div>
+    </div>
+  </section>
+
+  <section id="screen-depth" class="screen">
+    <div class="card">
+      <div class="eyebrow">DEPTH CLEARED</div>
+      <h2 id="depth-title">The stair sighs open</h2>
+      <p id="depth-body" class="lede"></p>
+      <div id="depth-stats" class="stats"></div>
+      <button id="btn-descend" class="big">Descend</button>
+    </div>
+  </section>
+
+  <section id="screen-pause" class="screen">
+    <div class="card small">
+      <h2>Held breath</h2>
+      <p class="lede">The tide waits. The clock does not run here.</p>
+      <button id="btn-resume" class="big">Keep charting</button>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen">
+    <div class="card">
+      <div class="eyebrow">THE HEART DOOR OPENS</div>
+      <h2>The ledger is yours</h2>
+      <div id="end-grade" class="grade">S — Master Cartographer</div>
+      <div id="end-stats" class="stats"></div>
+      <button id="btn-again" class="big">Chart it again</button>
+      <div class="fineprint">A new seed, a new labyrinth — or share this seed and race a friend.</div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
